@@ -1,0 +1,26 @@
+﻿@model WebDemo.Models.LoaiHoGiaDinh
+
+@{
+    ViewData["Title"] = "Thêm Loại Hộ Gia Đình";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="Create">
+    <div class="form-group">
+        <label asp-for="TenLoaiHo" class="control-label">Tên loại hộ</label>
+        <input asp-for="TenLoaiHo" class="form-control" />
+        <span asp-validation-for="TenLoaiHo" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+        <input type="submit" value="Thêm mới" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,170 @@
+﻿@model WebDemo.Models.HoKhau
+
+@{
+    ViewData["Title"] = "Chi tiết hộ khẩu " + Model.MaSoHoKhau;
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center bg-primary text-white">
+        <h6 class="m-0 font-weight-bold">@ViewData["Title"]</h6>
+        <div>
+            <a asp-action="Edit" asp-route-id="@Model.MaSoHoKhau" class="btn btn-warning btn-sm">
+                <i class="fas fa-edit"></i> Sửa
+            </a>
+            <a asp-action="Index" class="btn btn-secondary btn-sm ml-2">
+                <i class="fas fa-arrow-left"></i> Quay lại
+            </a>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <!-- Thông tin cơ bản -->
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">Thông tin hộ khẩu</h5>
+                    </div>
+                    <div class="card-body">
+                        <dl class="row">
+                            <dt class="col-sm-4">Mã số hộ khẩu:</dt>
+                            <dd class="col-sm-8">@Model.MaSoHoKhau</dd>
+
+                            <dt class="col-sm-4">Địa chỉ:</dt>
+                            <dd class="col-sm-8">
+                                @Model.DiaChiCuThe, @Model.PhuongXa, @Model.QuanHuyen, @Model.TinhThanh
+                            </dd>
+
+                            <dt class="col-sm-4">Loại hộ:</dt>
+                            <dd class="col-sm-8">@Model.LoaiHoGiaDinh?.TenLoaiHo</dd>
+
+                            <dt class="col-sm-4">Gia đình văn hóa:</dt>
+                            <dd class="col-sm-8">
+                                @if (Model.GiaDinhVanHoa)
+                                {
+                                    <span class="badge bg-success">Có</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Không</span>
+                                }
+                            </dd>
+
+                            <dt class="col-sm-4">Gia đình có công:</dt>
+                            <dd class="col-sm-8">
+                                @if (Model.GiaDinhCoCong)
+                                {
+                                    <span class="badge bg-success">Có</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Không</span>
+                                }
+                            </dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thông tin khác -->
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">Thông tin bổ sung</h5>
+                    </div>
+                    <div class="card-body">
+                        <dl class="row">
+                            <dt class="col-sm-4">Hộ kinh doanh:</dt>
+                            <dd class="col-sm-8">
+                                @if (Model.HoKinhDoanh)
+                                {
+                                    <span class="badge bg-success">Có</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Không</span>
+                                }
+                            </dd>
+
+                            <dt class="col-sm-4">Xuất khẩu lao động:</dt>
+                            <dd class="col-sm-8">
+                                @if (Model.XuatKhauLaoDong)
+                                {
+                                    <span class="badge bg-success">Có</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Không</span>
+                                }
+                            </dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Danh sách thành viên -->
+        <div class="card">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Danh sách thành viên</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>STT</th>
+                                <th>Họ tên</th>
+                                <th>Vai trò</th>
+                                <th>Ngày sinh</th>
+                                <th>Giới tính</th>
+                                <th>CCCD</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                var thanhVien = ViewBag.ThanhVien as List<ThanhVienHoKhau>;
+                                if (thanhVien != null && thanhVien.Count > 0)
+                                {
+                                    int stt = 1;
+                                    foreach (var tv in thanhVien)
+                                    {
+                                        <tr>
+                                            <td>@(stt++)</td>
+                                            <td>@tv.CaNhan.HoTenThuongDung</td>
+                                            <td>@tv.VaiTro</td>
+                                            <td>@tv.CaNhan.NgaySinh.ToString("dd/MM/yyyy")</td>
+                                            <td>@tv.CaNhan.GioiTinh</td>
+                                            <td>@tv.CaNhan.MaCCCD</td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="6" class="text-center">Không có thành viên</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .card-header.bg-primary {
+            background-color: #0d6efd !important;
+        }
+
+        .card-header.bg-light {
+            background-color: #f8f9fa !important;
+        }
+
+        dt {
+            font-weight: 600;
+        }
+    </style>
+}

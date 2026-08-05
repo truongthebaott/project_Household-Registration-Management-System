@@ -1,0 +1,51 @@
+﻿@using Microsoft.EntityFrameworkCore
+@model IEnumerable<WebDemo.Models.CaNhan>
+@inject WebDemo.Data.QuanLyHoKhauDbContext _context
+
+@{
+    ViewData["Title"] = "Phân quyền người dùng";
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">@ViewData["Title"]</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Họ tên</th>
+                        <th>Email</th>
+                        <th>Vai trò</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        // Lấy danh sách vai trò của người dùng hiện tại
+                        var userRoles = await _context.NguoiDungVaiTro
+                        .Where(ur => ur.MaCaNhan == item.MaCaNhan)
+                        .Join(_context.VaiTro,
+                        ur => ur.MaVaiTro,
+                        r => r.MaVaiTro,
+                        (ur, r) => r.TenVaiTro)
+                        .ToListAsync();
+
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.HoTenThuongDung)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                            <td>
+                                @string.Join(", ", userRoles)
+                            </td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@item.MaCaNhan" class="btn btn-sm btn-primary">Phân quyền</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,236 @@
+﻿@* Views/SearchGLB/Details.cshtml *@
+@model WebDemo.ViewModels.ResidentDetailViewModel
+
+@{
+    ViewData["Title"] = "Thông tin chi tiết";
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">@ViewData["Title"]</h6>
+        <a asp-action="Index" class="btn btn-sm btn-secondary">
+            <i class="fas fa-arrow-left"></i> Quay lại
+        </a>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <!-- Thông tin cá nhân -->
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Thông tin cá nhân</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Họ tên thường dùng:</label>
+                                    <p>@Model.CaNhan.HoTenThuongDung</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Họ tên khai sinh:</label>
+                                    <p>@(Model.CaNhan.HoTenKhaiSinh ?? "Không có")</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Số CCCD:</label>
+                                    <p>@Model.CaNhan.MaCCCD</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Ngày cấp:</label>
+                                    <p>@(Model.CaNhan.NgayCap?.ToString("dd/MM/yyyy") ?? "Không có")</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Nơi cấp:</label>
+                                    <p>@(Model.CaNhan.NoiCap ?? "Không có")</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Ngày sinh:</label>
+                                    <p>@Model.CaNhan.NgaySinh.ToString("dd/MM/yyyy")</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Nơi sinh:</label>
+                                    <p>@(Model.CaNhan.NoiSinh ?? "Không có")</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Giới tính:</label>
+                                    <p>@Model.CaNhan.GioiTinh</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Dân tộc:</label>
+                                    <p>@(Model.CaNhan.DanToc ?? "Không có")</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Tôn giáo:</label>
+                                    <p>@(Model.CaNhan.TonGiao ?? "Không có")</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Nghề nghiệp:</label>
+                                    <p>@(Model.CaNhan.NgheNghiep ?? "Không có")</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Trình độ văn hóa:</label>
+                                    <p>@(Model.CaNhan.VanHoaPhoThong ?? "Không có")</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Học hàm/học vị:</label>
+                                    <p>@(Model.CaNhan.HocHamHocVi ?? "Không có")</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Ngày mất:</label>
+                                    <p>@(Model.CaNhan.NgayMat?.ToString("dd/MM/yyyy") ?? "Còn sống")</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Nguyên quán:</label>
+                                    <p>@(Model.CaNhan.NguyenQuan ?? "Không có")</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Đăng ký thường trú:</label>
+                                    <p>@(Model.CaNhan.DangKyThuongTru ?? "Không có")</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Nơi ở hiện tại:</label>
+                                    <p>@(Model.CaNhan.NoiOHienTai ?? "Không có")</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Số điện thoại:</label>
+                                    <p>@(Model.CaNhan.SoDienThoai ?? "Không có")</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="font-weight-bold">Email:</label>
+                                    <p>@(Model.CaNhan.Email ?? "Không có")</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thông tin hộ khẩu -->
+            <div class="col-md-6">
+                @if (Model.ThanhVienHoKhau != null)
+                {
+                    <div class="card mb-4">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0">Thông tin hộ khẩu</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Mã hộ khẩu:</label>
+                                        <p>@Model.HoKhau.MaSoHoKhau</p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Tỉnh/Thành phố:</label>
+                                        <p>@Model.HoKhau.TinhThanh</p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Quận/Huyện:</label>
+                                        <p>@Model.HoKhau.QuanHuyen</p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Phường/Xã:</label>
+                                        <p>@Model.HoKhau.PhuongXa</p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Địa chỉ cụ thể:</label>
+                                        <p>@Model.HoKhau.DiaChiCuThe</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Loại hộ:</label>
+                                        <p>@Model.HoKhau.LoaiHoGiaDinh?.TenLoaiHo</p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Gia đình văn hóa:</label>
+                                        <p>@(Model.HoKhau.GiaDinhVanHoa ? "Có" : "Không")</p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Gia đình có công:</label>
+                                        <p>@(Model.HoKhau.GiaDinhCoCong ? "Có" : "Không")</p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Hộ kinh doanh:</label>
+                                        <p>@(Model.HoKhau.HoKinhDoanh ? "Có" : "Không")</p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Xuất khẩu lao động:</label>
+                                        <p>@(Model.HoKhau.XuatKhauLaoDong ? "Có" : "Không")</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="font-weight-bold">Vai trò trong hộ:</label>
+                                <p>@Model.ThanhVienHoKhau.VaiTro</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Danh sách thành viên trong hộ -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="mb-0">Thành viên trong hộ</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-hover">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <th>STT</th>
+                                            <th>Họ tên</th>
+                                            <th>Ngày sinh</th>
+                                            <th>CCCD</th>
+                                            <th>Vai trò</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var (index, tv) in Model.CacThanhVien.Select((value, i) => (i + 1, value)))
+                                        {
+                                            <tr class="@(tv.MaCaNhan == Model.CaNhan.MaCaNhan ? "table-active" : "")">
+                                                <td>@index</td>
+                                                <td>@tv.CaNhan.HoTenThuongDung</td>
+                                                <td>@tv.CaNhan.NgaySinh.ToString("dd/MM/yyyy")</td>
+                                                <td>@tv.CaNhan.MaCCCD</td>
+                                                <td>@tv.VaiTro</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle"></i> Cá nhân này hiện không thuộc hộ khẩu nào
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-group {
+        margin-bottom: 1rem;
+    }
+
+        .form-group p {
+            padding: 0.375rem 0.75rem;
+            background-color: #f8f9fa;
+            border-radius: 0.25rem;
+            margin-bottom: 0;
+        }
+
+    .table-active {
+        background-color: rgba(0, 123, 255, 0.1) !important;
+    }
+</style>

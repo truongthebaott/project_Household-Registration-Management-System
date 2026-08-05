@@ -1,0 +1,47 @@
+﻿@model WebDemo.Models.CaNhan
+
+@{
+    ViewData["Title"] = "Xóa thông tin dân cư";
+}
+
+<div class="card shadow">
+    <div class="card-header bg-danger text-white">
+        <h3 class="card-title"><i class="fas fa-exclamation-triangle"></i> @ViewData["Title"]</h3>
+    </div>
+    <div class="card-body">
+        <h4>Bạn có chắc chắn muốn xóa thông tin này?</h4>
+
+        <div class="alert alert-warning">
+            <strong>Lưu ý:</strong> Hành động này không thể hoàn tác!
+        </div>
+
+        <dl class="row">
+            <dt class="col-sm-3">Họ tên:</dt>
+            <dd class="col-sm-9">@Model.HoTenThuongDung</dd>
+
+            <dt class="col-sm-3">CCCD:</dt>
+            <dd class="col-sm-9">@Model.MaCCCD</dd>
+
+            <dt class="col-sm-3">Ngày sinh:</dt>
+            <dd class="col-sm-9">@Model.NgaySinh.ToString("dd/MM/yyyy")</dd>
+
+            <dt class="col-sm-3">Giới tính:</dt>
+            <dd class="col-sm-9">@Model.GioiTinh</dd>
+
+            <dt class="col-sm-3">Địa chỉ:</dt>
+            <dd class="col-sm-9">@Model.NoiOHienTai</dd>
+        </dl>
+
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="MaCaNhan" />
+            <div class="form-group mt-4">
+                <button type="submit" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Xác nhận xóa
+                </button>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Hủy bỏ
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

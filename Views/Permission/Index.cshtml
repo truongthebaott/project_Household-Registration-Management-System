@@ -1,0 +1,82 @@
+﻿@model WebDemo.ViewModels.PermissionViewModel
+
+@{
+    ViewData["Title"] = "Phân quyền chức năng";
+}
+
+<div class="card shadow">
+    <div class="card-header bg-primary text-white">
+        <h3 class="card-title"><i class="fas fa-key"></i> @ViewData["Title"]</h3>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label>Chọn vai trò:</label>
+                    <select id="roleSelect" class="form-control" asp-items="@(new SelectList(Model.Roles, "MaVaiTro", "TenVaiTro", Model.SelectedRoleId))">
+                        <option value="">-- Chọn vai trò --</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.SelectedRoleId > 0)
+        {
+            <form asp-action="Update">
+                <input type="hidden" asp-for="SelectedRoleId" />
+                <input type="hidden" asp-for="SelectedRoleName" />
+
+                <h4 class="mt-4 mb-3">Phân quyền cho vai trò: <strong>@Model.SelectedRoleName</strong></h4>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th style="width: 40px">Chọn</th>
+                                <th>Chức năng</th>
+                                <th>Mô tả</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < Model.Permissions.Count; i++)
+                            {
+                                <tr>
+                                    <td>
+                                        <input type="hidden" asp-for="@Model.Permissions[i].MaChucNang" />
+                                        <input type="hidden" asp-for="@Model.Permissions[i].TenChucNang" />
+                                        <input type="hidden" asp-for="@Model.Permissions[i].MoTa" />
+                                        <input type="checkbox" asp-for="@Model.Permissions[i].IsSelected" class="form-check-input" />
+                                    </td>
+                                    <td>@Model.Permissions[i].TenChucNang</td>
+                                    <td>@Model.Permissions[i].MoTa</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="form-group mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Lưu thay đổi
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Quay lại
+                    </a>
+                </div>
+            </form>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $('#roleSelect').change(function() {
+                var roleId = $(this).val();
+                if (roleId) {
+                    window.location.href = '@Url.Action("Index", "Permission")?roleId=' + roleId;
+                }
+            });
+        });
+    </script>
+}

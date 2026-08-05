@@ -1,0 +1,44 @@
+﻿@model IEnumerable<WebDemo.Models.LoaiHoGiaDinh>
+
+@{
+    ViewData["Title"] = "Danh sách Loại Hộ Gia Đình";
+    int stt = 1; // Khởi tạo biến đếm STT
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<p>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Create" class="btn btn-primary">Thêm mới</a>
+    }
+
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>STT</th>
+            <th>Tên Loại Hộ</th>
+            <th>Ngày Tạo</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@(stt++)</td>
+                <td>@item.TenLoaiHo</td>
+                <td>@item.NgayTao.ToShortDateString()</td>
+                <td>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.MaLoaiHo" class="btn btn-sm btn-warning">Sửa</a>
+                        <a asp-action="Delete" asp-route-id="@item.MaLoaiHo" class="btn btn-sm btn-danger">Xóa</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

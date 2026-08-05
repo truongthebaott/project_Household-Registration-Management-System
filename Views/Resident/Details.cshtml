@@ -1,0 +1,109 @@
+﻿@model WebDemo.Models.CaNhan
+
+@{
+    ViewData["Title"] = "Chi tiết thông tin dân cư";
+}
+
+<div class="card shadow">
+    <div class="card-header bg-info text-white">
+        <h3 class="card-title"><i class="fas fa-user-circle"></i> @ViewData["Title"]</h3>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <!-- Cột 1: Thông tin cá nhân -->
+            <div class="col-md-6">
+                <h5 class="mb-3 text-primary"><i class="fas fa-id-card"></i> Thông tin cá nhân</h5>
+
+                <dl class="row">
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.HoTenThuongDung)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.HoTenThuongDung)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.HoTenKhaiSinh)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.HoTenKhaiSinh)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.MaCCCD)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.MaCCCD)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.NgayCap)</dt>
+                    <dd class="col-sm-8">@Model.NgayCap?.ToString("dd/MM/yyyy")</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.NoiCap)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.NoiCap)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.NgaySinh)</dt>
+                    <dd class="col-sm-8">@Model.NgaySinh.ToString("dd/MM/yyyy")</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.NoiSinh)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.NoiSinh)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.GioiTinh)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.GioiTinh)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.SoDienThoai)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.SoDienThoai)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Email)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Email)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.MatKhau)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.MatKhau)</dd>
+
+
+
+                </dl>
+            </div>
+
+            <!-- Cột 2: Thông tin khác -->
+            <div class="col-md-6">
+                <h5 class="mb-3 text-primary"><i class="fas fa-info-circle"></i> Thông tin khác</h5>
+
+                <dl class="row">
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.DanToc)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.DanToc)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.TonGiao)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.TonGiao)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.NguyenQuan)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.NguyenQuan)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.DangKyThuongTru)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.DangKyThuongTru)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.NoiOHienTai)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.NoiOHienTai)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.NgheNghiep)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.NgheNghiep)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.NgayMat)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.NgayMat)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.NgayVaoDoan)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.NoiVaoDoan)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.NgayKetNapDang)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.NoiKetNapDang)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.VanHoaPhoThong)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.VanHoaPhoThong)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.HocHamHocVi)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.HocHamHocVi)</dd>
+                </dl>
+            </div>
+        </div>
+
+        <!-- Nút quay lại -->
+        <div class="text-center mt-4">
+            <div class="btn-group" role="group">
+                <a asp-action="Edit" asp-route-id="@Model.MaCaNhan" class="btn btn-warning mr-2">
+                    <i class="fas fa-edit"></i> Chỉnh sửa
+                </a>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Quay lại
+                </a>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,181 @@
+﻿@model WebDemo.ViewModels.HoKhauCreateViewModel
+
+@{
+    ViewData["Title"] = "Đăng ký hộ khẩu mới";
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center bg-primary text-white">
+        <h6 class="m-0 font-weight-bold">@ViewData["Title"]</h6>
+    </div>
+    <div class="card-body">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- Thông tin hộ khẩu -->
+            <div class="card mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0 text-white">Thông tin hộ khẩu</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="HoKhau.MaSoHoKhau" class="font-weight-bold">Số hộ khẩu</label>
+                                <input asp-for="HoKhau.MaSoHoKhau" class="form-control" placeholder="Nhập số hộ khẩu" />
+                                <span asp-validation-for="HoKhau.MaSoHoKhau" class="text-danger small"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="HoKhau.MaLoaiHo" class="font-weight-bold">Loại hộ gia đình</label>
+                                <select asp-for="HoKhau.MaLoaiHo" asp-items="Model.LoaiHoGiaDinhList" class="form-control">
+                                    <option value="">-- Chọn loại hộ --</option>
+                                </select>
+                                <span asp-validation-for="HoKhau.MaLoaiHo" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label asp-for="HoKhau.TinhThanh" class="font-weight-bold">Tỉnh/Thành phố</label>
+                                <span class="text-danger">(*) thông tin bắt buộc</span>
+                                <input asp-for="HoKhau.TinhThanh" class="form-control" placeholder="Nhập tỉnh/thành phố" />
+                                <span asp-validation-for="HoKhau.TinhThanh" class="text-danger small"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label asp-for="HoKhau.QuanHuyen" class="font-weight-bold">Quận/Huyện</label>
+                                <span class="text-danger">(*) thông tin bắt buộc</span>
+                                <input asp-for="HoKhau.QuanHuyen" class="form-control" placeholder="Nhập quận/huyện" />
+                                <span asp-validation-for="HoKhau.QuanHuyen" class="text-danger small"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label asp-for="HoKhau.PhuongXa" class="font-weight-bold">Phường/Xã</label>
+                                <input asp-for="HoKhau.PhuongXa" class="form-control" placeholder="Nhập phường/xã" />
+                                <span asp-validation-for="HoKhau.PhuongXa" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="HoKhau.DiaChiCuThe" class="font-weight-bold">Địa chỉ cụ thể</label>
+                        <span class="text-danger">(*) thông tin bắt buộc</span>
+                        <textarea asp-for="HoKhau.DiaChiCuThe" class="form-control" rows="3" placeholder="Nhập địa chỉ chi tiết"></textarea>
+                        <span asp-validation-for="HoKhau.DiaChiCuThe" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group form-check">
+                                <input class="form-check-input" asp-for="HoKhau.GiaDinhVanHoa" />
+                                <label class="form-check-label font-weight-bold" asp-for="HoKhau.GiaDinhVanHoa">Gia đình văn hóa</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group form-check">
+                                <input class="form-check-input" asp-for="HoKhau.GiaDinhCoCong" />
+                                <label class="form-check-label font-weight-bold" asp-for="HoKhau.GiaDinhCoCong">Gia đình có công</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group form-check">
+                                <input class="form-check-input" asp-for="HoKhau.HoKinhDoanh" />
+                                <label class="form-check-label font-weight-bold" asp-for="HoKhau.HoKinhDoanh">Hộ kinh doanh</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group form-check">
+                                <input class="form-check-input" asp-for="HoKhau.XuatKhauLaoDong" />
+                                <label class="form-check-label font-weight-bold" asp-for="HoKhau.XuatKhauLaoDong">Xuất khẩu lao động</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thành viên trong hộ -->
+            <div class="card mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0 text-white">Thành viên trong hộ</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th width="5%" class="text-center">Chọn</th>
+                                    <th>Họ tên</th>
+                                    <th width="25%">Vai trò</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 0; i < Model.ThanhVien.Count; i++)
+                                {
+                                    <tr>
+                                        <td class="text-center align-middle">
+                                            <input type="checkbox" asp-for="@Model.ThanhVien[i].IsSelected" class="form-check-input" />
+                                            <input type="hidden" asp-for="@Model.ThanhVien[i].MaCaNhan" />
+                                            <input type="hidden" asp-for="@Model.ThanhVien[i].HoTen" />
+                                        </td>
+                                        <td class="align-middle">@Model.ThanhVien[i].HoTen</td>
+                                        <td>
+                                            <select asp-for="@Model.ThanhVien[i].VaiTro" class="form-control form-control-sm">
+                                                <option value="Chủ hộ">Chủ hộ</option>
+                                                <option value="Chồng">Chồng</option>
+                                                <option value="Vợ">Vợ</option>
+                                                <option value="Con">Con</option>
+                                                <option value="Chị">Chị</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nút thao tác -->
+            <div class="form-group text-center mt-4">
+                <button type="submit" class="btn btn-primary px-4">
+                    <i class="fas fa-save mr-2"></i>Lưu thông tin
+                </button>
+                <a asp-action="Index" class="btn btn-secondary px-4 ml-2">
+                    <i class="fas fa-arrow-left mr-2"></i>Quay lại
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .card-header.bg-primary {
+            background-color: #0d6efd !important;
+        }
+
+        .card-header.bg-light {
+            background-color: #0d6efd !important;
+        }
+
+        .form-control {
+            border-radius: 0.35rem;
+        }
+
+        .table th {
+            font-weight: 600;
+        }
+    </style>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

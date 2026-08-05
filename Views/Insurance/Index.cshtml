@@ -1,0 +1,92 @@
+﻿@model IEnumerable<WebDemo.ViewModels.BaoHiemViewModel>
+
+@{
+    ViewData["Title"] = "Danh sách bảo hiểm";
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">@ViewData["Title"]</h6>
+        <a asp-action="Create" class="btn btn-primary btn-sm">
+            <i class="fas fa-plus"></i> Thêm mới
+        </a>
+    </div>
+    <div class="card-body">
+        <!-- Thêm form tìm kiếm -->
+        <form asp-action="Index" method="get" class="mb-4">
+            <div class="input-group">
+                <input type="text" class="form-control"
+                       name="searchString"
+                       value="@ViewData["CurrentFilter"]"
+                       placeholder="Tìm theo tên hoặc số thẻ bảo hiểm...">
+                <div class="input-group-append">
+                    <button class="btn btn-primary" type="submit">
+                        <i class="fas fa-search"></i> Tìm kiếm
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-sync-alt"></i> Làm mới
+                    </a>
+                </div>
+            </div>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Họ tên</th>
+                        <th>Số thẻ BH</th>
+                        <th>Loại BH</th>
+                        <th>Ngày đăng ký</th>
+                        <th>Ngày hết hạn</th>
+                        <th>Nơi đăng ký</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.HoTenThuongDung)</td>
+                            <td>@Html.DisplayFor(modelItem => item.SoTheBaoHiem)</td>
+                            <td>@Html.DisplayFor(modelItem => item.LoaiBaoHiem)</td>
+                            <td>@item.NgayDangKy.ToString("dd/MM/yyyy")</td>
+                            <td>@item.NgayHetHan.ToString("dd/MM/yyyy")</td>
+                            <td>@Html.DisplayFor(modelItem => item.NoiDangKy)</td>
+                            <td>
+                                @if (User.IsInRole("Admin") || User.IsInRole("Staff"))
+                                {
+                                    <a asp-action="Edit" asp-route-id="@item.MaBaoHiem" class="btn btn-sm btn-primary">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                }
+
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-action="Delete" asp-route-id="@item.MaBaoHiem" class="btn btn-sm btn-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                }
+
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#dataTable').DataTable({
+                language: {
+                    url: 'https://cdn.datatables.net/plug-ins/1.10.21/i18n/Vietnamese.json'
+                },
+                // Tắt tính năng tìm kiếm của DataTable vì đã có tìm kiếm riêng
+                searching: false
+            });
+        });
+    </script>
+}

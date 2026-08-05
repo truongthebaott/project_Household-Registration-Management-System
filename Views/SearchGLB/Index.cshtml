@@ -1,0 +1,107 @@
+﻿@* Views/SearchGLB/Index.cshtml *@
+@model WebDemo.ViewModels.SearchResultViewModel
+
+@{
+    ViewData["Title"] = "Tìm kiếm chung";
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Tìm kiếm chung</h6>
+    </div>
+    <div class="card-body">
+        <form asp-action="Index" method="get" class="form-inline mb-4">
+            <div class="input-group w-100">
+                <input type="text" class="form-control" name="searchString" value="@Model.SearchString" placeholder="Nhập CCCD, họ tên hoặc mã hộ khẩu...">
+                <div class="input-group-append">
+                    <button class="btn btn-primary" type="submit">
+                        <i class="fas fa-search"></i> Tìm kiếm
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        @if (!string.IsNullOrEmpty(Model.SearchString))
+        {
+            if (Model.Items.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>STT</th>
+                                <th>Họ và tên</th>
+                                <th>CCCD</th>
+                                <th>Mã hộ khẩu</th>
+                                <th>Địa chỉ</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                int stt = 1;
+                                foreach (var item in Model.Items)
+                                {
+                                    <tr>
+                                        <td>@(stt++)</td>
+                                        <td>@item.HoTen</td>
+                                        <td>@item.CCCD</td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(item.MaSoHoKhau))
+                                            {
+                                                <span class="badge badge-primary">@item.MaSoHoKhau</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">Không có</span>
+                                            }
+                                        </td>
+                                        <td>@item.DiaChi</td>
+                                        <td>
+                                            <a asp-action="Details" asp-route-id="@item.MaCaNhan" class="btn btn-sm btn-info" title="Xem chi tiết">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i> Không tìm thấy kết quả phù hợp với từ khóa "@Model.SearchString"
+                </div>
+            }
+        }
+        else
+        {
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i> Vui lòng nhập từ khóa tìm kiếm (CCCD, họ tên hoặc mã hộ khẩu)
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .badge-primary {
+        background-color: #4e73df;
+        color: white;
+        padding: 0.25em 0.4em;
+        font-size: 0.85em;
+    }
+
+    .table th {
+        white-space: nowrap;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+
+    .btn-sm {
+        padding: 0.25rem 0.5rem;
+    }
+</style>

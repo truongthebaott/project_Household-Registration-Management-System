@@ -1,0 +1,108 @@
+﻿@model IEnumerable<WebDemo.Models.CaNhan>
+
+@{
+    ViewData["Title"] = "Danh sách dân cư";
+}
+
+<div class="card shadow">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <h3 class="card-title m-0"><i class="fas fa-users"></i> @ViewData["Title"]</h3>
+        <div>
+            <a asp-action="Create" class="btn btn-success btn-sm">
+                <i class="fas fa-plus"></i> Thêm mới
+            </a>
+        </div>
+    </div>
+    <div class="card-body">
+        <!-- Thanh tìm kiếm -->
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <form asp-action="Index" method="get">
+                    <div class="input-group">
+                        <input type="text" name="searchString" class="form-control" placeholder="Tìm theo tên hoặc CCCD..." value="@ViewData["CurrentFilter"]" />
+                        <div class="input-group-append">
+                            <button type="submit" class="btn btn-outline-secondary">
+                                <i class="fas fa-search"></i> Tìm kiếm
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="fas fa-sync-alt"></i> Làm mới
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Bảng dữ liệu -->
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th width="5%">STT</th>
+                        <th>@Html.DisplayNameFor(model => model.HoTenThuongDung)</th>
+                        <th>@Html.DisplayNameFor(model => model.MaCCCD)</th>
+                        <th width="10%">@Html.DisplayNameFor(model => model.NgaySinh)</th>
+                        <th width="8%">@Html.DisplayNameFor(model => model.GioiTinh)</th>
+                        <th>@Html.DisplayNameFor(model => model.NoiOHienTai)</th>
+                        <th width="15%">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        @foreach (var (item, index) in Model.Select((item, index) => (item, index + 1)))
+                        {
+                            <tr>
+                                <td>@index</td>
+                                <td>@Html.DisplayFor(modelItem => item.HoTenThuongDung)</td>
+                                <td>@Html.DisplayFor(modelItem => item.MaCCCD)</td>
+                                <td>@item.NgaySinh.ToString("dd/MM/yyyy")</td>
+                                <td>@Html.DisplayFor(modelItem => item.GioiTinh)</td>
+                                <td>@Html.DisplayFor(modelItem => item.NoiOHienTai)</td>
+                                <td class="text-center">
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a asp-action="Details" asp-route-id="@item.MaCaNhan" class="btn btn-info" title="Xem chi tiết">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <a asp-action="Edit" asp-route-id="@item.MaCaNhan" class="btn btn-warning" title="Sửa">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        @if (User.IsInRole("Admin"))
+                                        {
+                                            <a asp-action="Delete" asp-route-id="@item.MaCaNhan" class="btn btn-danger" title="Xóa">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center">Không có dữ liệu</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $('.table').DataTable({
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/1.10.21/i18n/Vietnamese.json"
+                },
+                "responsive": true,
+                "autoWidth": false,
+                "columnDefs": [
+                    { "orderable": false, "targets": [6] } // Tắt sắp xếp cho cột Thao tác
+                ]
+            });
+        });
+    </script>
+}

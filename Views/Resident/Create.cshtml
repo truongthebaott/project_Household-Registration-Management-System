@@ -1,0 +1,297 @@
+﻿@model WebDemo.Models.CaNhan
+
+@{
+    ViewData["Title"] = "Thêm nhân khẩu mới";
+}
+
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h3 class="card-title"><i class="fas fa-user-plus"></i> @ViewData["Title"]</h3>
+    </div>
+    <div class="card-body">
+        <form asp-action="Create" method="post" id="residentForm">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="row">
+                <!-- Cột trái - Thông tin cá nhân -->
+                <div class="col-md-6">
+                    <h5 class="section-title mb-3"><i class="fas fa-id-card"></i> Thông tin cá nhân</h5>
+
+                    <div class="form-group">
+                        <label asp-for="HoTenThuongDung" class="control-label"></label>
+                        <span class="text-danger">(*) thông tin bắt buộc</span>
+                        <input asp-for="HoTenThuongDung" class="form-control" placeholder="Nhập họ tên thường dùng" />
+                        <span asp-validation-for="HoTenThuongDung" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="HoTenKhaiSinh" class="control-label"></label>
+                        <input asp-for="HoTenKhaiSinh" class="form-control" placeholder="Nhập họ tên khai sinh" />
+                        <span asp-validation-for="HoTenKhaiSinh" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="NgaySinh" class="control-label"></label>
+                                <span class="text-danger">(*) thông tin bắt buộc</span>
+                                <input asp-for="NgaySinh" type="date" class="form-control" />
+                                <span asp-validation-for="NgaySinh" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="GioiTinh" class="control-label"></label>
+                                <span class="text-danger">(*) thông tin bắt buộc</span>
+                                <select asp-for="GioiTinh" class="form-control">
+                                    <option value="">-- Chọn giới tính --</option>
+                                    <option value="Nam">Nam</option>
+                                    <option value="Nữ">Nữ</option>
+                                    <option value="Khác">Khác</option>
+                                </select>
+                                <span asp-validation-for="GioiTinh" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="DanToc" class="control-label"></label>
+                                <input asp-for="DanToc" class="form-control" value="Kinh" placeholder="Dân tộc" />
+                                <span asp-validation-for="DanToc" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="TonGiao" class="control-label"></label>
+                                <input asp-for="TonGiao" class="form-control" placeholder="Tôn giáo (nếu có)" />
+                                <span asp-validation-for="TonGiao" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h5 class="section-title mt-4 mb-3"><i class="fas fa-address-card"></i> Thông tin CCCD</h5>
+
+                    <div class="form-group">
+                        <label asp-for="MaCCCD" class="control-label"></label>
+                        <span class="text-danger">(*) thông tin bắt buộc</span>
+                        <input asp-for="MaCCCD" class="form-control" maxlength="12" placeholder="Nhập số CCCD (12 số)" />
+                        <span asp-validation-for="MaCCCD" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="NgayCap" class="control-label"></label>
+                                <input asp-for="NgayCap" type="date" class="form-control" />
+                                <span asp-validation-for="NgayCap" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="NoiCap" class="control-label"></label>
+                                <input asp-for="NoiCap" class="form-control" placeholder="Nơi cấp CCCD" />
+                                <span asp-validation-for="NoiCap" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải - Thông tin địa chỉ và khác -->
+                <div class="col-md-6">
+                    <h5 class="section-title mb-3"><i class="fas fa-map-marker-alt"></i> Thông tin địa chỉ</h5>
+
+                    <div class="form-group">
+                        <label asp-for="NguyenQuan" class="control-label"></label>
+                        <input asp-for="NguyenQuan" class="form-control" placeholder="Nguyên quán" />
+                        <span asp-validation-for="NguyenQuan" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="NoiSinh" class="control-label"></label>
+                        <input asp-for="NoiSinh" class="form-control" placeholder="Nơi sinh" />
+                        <span asp-validation-for="NoiSinh" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="DangKyThuongTru" class="control-label"></label>
+                        <input asp-for="DangKyThuongTru" class="form-control" placeholder="Địa chỉ thường trú" />
+                        <span asp-validation-for="DangKyThuongTru" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="NoiOHienTai" class="control-label"></label>
+                        <input asp-for="NoiOHienTai" class="form-control" placeholder="Nơi ở hiện tại" />
+                        <span asp-validation-for="NoiOHienTai" class="text-danger"></span>
+                    </div>
+
+                    <h5 class="section-title mt-4 mb-3"><i class="fas fa-phone"></i> Thông tin liên hệ</h5>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="SoDienThoai" class="control-label"></label>
+                                <input asp-for="SoDienThoai" class="form-control" placeholder="Số điện thoại" />
+                                <span asp-validation-for="SoDienThoai" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Email" class="control-label"></label>
+                                <input asp-for="Email" type="email" class="form-control" placeholder="Email" />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thêm vào sau phần email -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="MatKhau" class="control-label"></label>
+                                <input asp-for="MatKhau" type="password" class="form-control" placeholder="Nhập mật khẩu" />
+                                <span asp-validation-for="MatKhau" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h5 class="section-title mt-4 mb-3"><i class="fas fa-briefcase"></i> Thông tin khác</h5>
+
+                    <div class="form-group">
+                        <label asp-for="NgheNghiep" class="control-label"></label>
+                        <input asp-for="NgheNghiep" class="form-control" placeholder="Nghề nghiệp" />
+                        <span asp-validation-for="NgheNghiep" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="VanHoaPhoThong" class="control-label"></label>
+                                <input asp-for="VanHoaPhoThong" class="form-control" placeholder="Trình độ văn hóa" />
+                                <span asp-validation-for="VanHoaPhoThong" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="HocHamHocVi" class="control-label"></label>
+                                <input asp-for="HocHamHocVi" class="form-control" placeholder="Học hàm/học vị" />
+                                <span asp-validation-for="HocHamHocVi" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Các trường thông tin khác -->
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="NgayMat" class="control-label"></label>
+                        <input asp-for="NgayMat" type="date" class="form-control" />
+                        <span asp-validation-for="NgayMat" class="text-danger"></span>
+                        <small class="form-text text-muted">Chỉ điền nếu người này đã mất</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="NgayKetNapDang" class="control-label"></label>
+                        <input asp-for="NgayKetNapDang" type="date" class="form-control" />
+                        <span asp-validation-for="NgayKetNapDang" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="NoiKetNapDang" class="control-label"></label>
+                        <input asp-for="NoiKetNapDang" class="form-control" placeholder="Nơi kết nạp Đảng" />
+                        <span asp-validation-for="NoiKetNapDang" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="NgayVaoDoan" class="control-label"></label>
+                        <input asp-for="NgayVaoDoan" type="date" class="form-control" />
+                        <span asp-validation-for="NgayVaoDoan" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="NoiVaoDoan" class="control-label"></label>
+                <input asp-for="NoiVaoDoan" class="form-control" placeholder="Nơi vào Đoàn" />
+                <span asp-validation-for="NoiVaoDoan" class="text-danger"></span>
+            </div>
+
+            @Html.AntiForgeryToken()
+            <div class="form-group text-center mt-4">
+                <button type="submit" class="btn btn-primary px-4">
+                    <i class="fas fa-save"></i> Lưu thông tin
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary px-4 ml-2">
+                    <i class="fas fa-arrow-left"></i> Quay lại
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .section-title {
+            color: #2c3e50;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-control {
+            border-radius: 0.25rem;
+            padding: 0.5rem 0.75rem;
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+        }
+
+        .card-header {
+            border-radius: 0.35rem 0.35rem 0 0 !important;
+            padding: 1rem 1.35rem;
+        }
+
+        label {
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+    </style>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function() {
+            // Giới hạn CCCD chỉ nhập số
+            $('#MaCCCD').on('input', function() {
+                this.value = this.value.replace(/[^0-9]/g, '');
+            });
+
+            // Giới hạn số điện thoại chỉ nhập số
+            $('#SoDienThoai').on('input', function() {
+                this.value = this.value.replace(/[^0-9+]/g, '');
+            });
+        });
+
+    </script>
+}

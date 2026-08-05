@@ -1,0 +1,70 @@
+﻿@model WebDemo.ViewModels.BaoHiemViewModel
+
+@{
+    ViewData["Title"] = "Xóa thông tin bảo hiểm";
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 bg-danger text-white">
+        <h6 class="m-0 font-weight-bold">@ViewData["Title"]</h6>
+    </div>
+    <div class="card-body">
+        <h3 class="text-danger">Bạn có chắc chắn muốn xóa thông tin bảo hiểm này?</h3>
+        <div>
+            <hr />
+            <dl class="row">
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.HoTenThuongDung)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.HoTenThuongDung)
+                </dd>
+
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.SoTheBaoHiem)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.SoTheBaoHiem)
+                </dd>
+
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.LoaiBaoHiem)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.LoaiBaoHiem)
+                </dd>
+
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.NgayDangKy)
+                </dt>
+                <dd class="col-sm-9">
+                    @Model.NgayDangKy.ToString("dd/MM/yyyy")
+                </dd>
+
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.NgayHetHan)
+                </dt>
+                <dd class="col-sm-9">
+                    @Model.NgayHetHan.ToString("dd/MM/yyyy")
+                </dd>
+
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.NoiDangKy)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.NoiDangKy)
+                </dd>
+            </dl>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="MaBaoHiem" />
+                <button type="submit" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Xóa
+                </button>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Quay lại
+                </a>
+            </form>
+        </div>
+    </div>
+</div>

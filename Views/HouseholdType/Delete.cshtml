@@ -1,0 +1,32 @@
+﻿@model WebDemo.Models.LoaiHoGiaDinh
+
+@{
+    ViewData["Title"] = "Xóa Loại Hộ Gia Đình";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<h3>Bạn có chắc chắn muốn xóa loại hộ này?</h3>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MaLoaiHo)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MaLoaiHo)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.TenLoaiHo)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.TenLoaiHo)
+        </dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="MaLoaiHo" />
+        <input type="submit" value="Xóa" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+    </form>
+</div>

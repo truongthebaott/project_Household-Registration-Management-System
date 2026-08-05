@@ -1,0 +1,275 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|c:\\users\\badum\\desktop\\th\u1EF1c t\u1EADp ngh\u1EC1\\webdemo\\models\\hokhau.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|solutionrelative:models\\hokhau.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|c:\\users\\badum\\desktop\\th\u1EF1c t\u1EADp ngh\u1EC1\\webdemo\\models\\loaihogiadinh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|solutionrelative:models\\loaihogiadinh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|c:\\users\\badum\\desktop\\th\u1EF1c t\u1EADp ngh\u1EC1\\webdemo\\models\\baohiem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|solutionrelative:models\\baohiem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|c:\\users\\badum\\desktop\\th\u1EF1c t\u1EADp ngh\u1EC1\\webdemo\\viewmodels\\baohiemviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|solutionrelative:viewmodels\\baohiemviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|c:\\users\\badum\\desktop\\th\u1EF1c t\u1EADp ngh\u1EC1\\webdemo\\viewmodels\\searchresultviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|solutionrelative:viewmodels\\searchresultviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|c:\\users\\badum\\desktop\\th\u1EF1c t\u1EADp ngh\u1EC1\\webdemo\\viewmodels\\userroleviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|solutionrelative:viewmodels\\userroleviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|c:\\users\\badum\\desktop\\th\u1EF1c t\u1EADp ngh\u1EC1\\webdemo\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|solutionrelative:data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|c:\\users\\badum\\desktop\\th\u1EF1c t\u1EADp ngh\u1EC1\\webdemo\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|c:\\users\\badum\\desktop\\th\u1EF1c t\u1EADp ngh\u1EC1\\webdemo\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|c:\\users\\badum\\desktop\\th\u1EF1c t\u1EADp ngh\u1EC1\\webdemo\\controllers\\insurancecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|solutionrelative:controllers\\insurancecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|c:\\users\\badum\\desktop\\th\u1EF1c t\u1EADp ngh\u1EC1\\webdemo\\controllers\\householdtypecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|solutionrelative:controllers\\householdtypecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|c:\\users\\badum\\desktop\\th\u1EF1c t\u1EADp ngh\u1EC1\\webdemo\\controllers\\householdcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|solutionrelative:controllers\\householdcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|c:\\users\\badum\\desktop\\th\u1EF1c t\u1EADp ngh\u1EC1\\webdemo\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|c:\\users\\badum\\desktop\\th\u1EF1c t\u1EADp ngh\u1EC1\\webdemo\\models\\thanhvienhokhau.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|solutionrelative:models\\thanhvienhokhau.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|c:\\users\\badum\\desktop\\th\u1EF1c t\u1EADp ngh\u1EC1\\webdemo\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{333658DF-A48E-40AF-B8BE-DDB53DF3573F}|WebDemo.csproj|solutionrelative:controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "HoKhau.cs",
+              "DocumentMoniker": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\Models\\HoKhau.cs",
+              "RelativeDocumentMoniker": "Models\\HoKhau.cs",
+              "ToolTip": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\Models\\HoKhau.cs",
+              "RelativeToolTip": "Models\\HoKhau.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAwwCoAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-18T01:56:31.553Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "LoaiHoGiaDinh.cs",
+              "DocumentMoniker": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\Models\\LoaiHoGiaDinh.cs",
+              "RelativeDocumentMoniker": "Models\\LoaiHoGiaDinh.cs",
+              "ToolTip": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\Models\\LoaiHoGiaDinh.cs",
+              "RelativeToolTip": "Models\\LoaiHoGiaDinh.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-18T01:56:30.96Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "BaoHiemViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\ViewModels\\BaoHiemViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\BaoHiemViewModel.cs",
+              "ToolTip": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\ViewModels\\BaoHiemViewModel.cs",
+              "RelativeToolTip": "ViewModels\\BaoHiemViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-18T01:56:15.106Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "BaoHiem.cs",
+              "DocumentMoniker": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\Models\\BaoHiem.cs",
+              "RelativeDocumentMoniker": "Models\\BaoHiem.cs",
+              "ToolTip": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\Models\\BaoHiem.cs",
+              "RelativeToolTip": "Models\\BaoHiem.cs",
+              "ViewState": "AgIAACUAAAAAAAAAAADwvzYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-18T01:56:10.633Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "SearchResultViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\ViewModels\\SearchResultViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\SearchResultViewModel.cs",
+              "ToolTip": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\ViewModels\\SearchResultViewModel.cs",
+              "RelativeToolTip": "ViewModels\\SearchResultViewModel.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-18T01:56:05.099Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "UserRoleViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\ViewModels\\UserRoleViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\UserRoleViewModel.cs",
+              "ToolTip": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\ViewModels\\UserRoleViewModel.cs",
+              "RelativeToolTip": "ViewModels\\UserRoleViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-18T01:56:03.473Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\Data\\ApplicationDbContext.cs*",
+              "RelativeToolTip": "Data\\ApplicationDbContext.cs*",
+              "ViewState": "AgIAACIAAAAAAAAAAAA4wDMAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-18T01:51:51.238Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-06-18T01:51:32.412Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "InsuranceController.cs",
+              "DocumentMoniker": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\Controllers\\InsuranceController.cs",
+              "RelativeDocumentMoniker": "Controllers\\InsuranceController.cs",
+              "ToolTip": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\Controllers\\InsuranceController.cs",
+              "RelativeToolTip": "Controllers\\InsuranceController.cs",
+              "ViewState": "AgIAAGsAAAAAAAAAAAAgwDYAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-18T01:07:57.793Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "HouseholdTypeController.cs",
+              "DocumentMoniker": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\Controllers\\HouseholdTypeController.cs",
+              "RelativeDocumentMoniker": "Controllers\\HouseholdTypeController.cs",
+              "ToolTip": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\Controllers\\HouseholdTypeController.cs",
+              "RelativeToolTip": "Controllers\\HouseholdTypeController.cs",
+              "ViewState": "AgIAAGQAAAAAAAAAAAAwwCUAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-18T01:07:25.374Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\Program.cs*",
+              "RelativeToolTip": "Program.cs*",
+              "ViewState": "AgIAAIoAAAAAAAAAAAAAAI0AAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-17T22:08:42.108Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "ThanhVienHoKhau.cs",
+              "DocumentMoniker": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\Models\\ThanhVienHoKhau.cs",
+              "RelativeDocumentMoniker": "Models\\ThanhVienHoKhau.cs",
+              "ToolTip": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\Models\\ThanhVienHoKhau.cs",
+              "RelativeToolTip": "Models\\ThanhVienHoKhau.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-17T22:08:23.455Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Controllers\\AccountController.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAA8AAACJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-17T21:47:56.904Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "HouseholdController.cs",
+              "DocumentMoniker": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\Controllers\\HouseholdController.cs",
+              "RelativeDocumentMoniker": "Controllers\\HouseholdController.cs",
+              "ToolTip": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\Controllers\\HouseholdController.cs*",
+              "RelativeToolTip": "Controllers\\HouseholdController.cs*",
+              "ViewState": "AgIAAGwAAAAAAAAAAAAYwIgAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-17T21:45:41.689Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\badum\\Desktop\\Th\u1EF1c t\u1EADp ngh\u1EC1\\WebDemo\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Controllers\\HomeController.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAiwEAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-17T21:45:40.017Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

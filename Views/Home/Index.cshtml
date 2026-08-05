@@ -1,0 +1,176 @@
+﻿@* Views/Home/Index.cshtml *@
+@model WebDemo.ViewModels.ResidentDetailViewModel
+
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+@if (User.Identity.IsAuthenticated)
+{
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 d-flex justify-content-between align-items-center">
+            <h6 class="m-0 font-weight-bold text-primary">Thông tin cá nhân</h6>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <!-- Thông tin cá nhân -->
+                <div class="col-md-6">
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Thông tin cá nhân</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Họ tên thường dùng:</label>
+                                        <p>@Model.CaNhan.HoTenThuongDung</p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Số CCCD:</label>
+                                        <p>@Model.CaNhan.MaCCCD</p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Ngày sinh:</label>
+                                        <p>@Model.CaNhan.NgaySinh.ToString("dd/MM/yyyy")</p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Giới tính:</label>
+                                        <p>@Model.CaNhan.GioiTinh</p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Dân tộc:</label>
+                                        <p>@(Model.CaNhan.DanToc ?? "Không có")</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Nghề nghiệp:</label>
+                                        <p>@(Model.CaNhan.NgheNghiep ?? "Không có")</p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Số điện thoại:</label>
+                                        <p>@(Model.CaNhan.SoDienThoai ?? "Không có")</p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Email:</label>
+                                        <p>@(Model.CaNhan.Email ?? "Không có")</p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Địa chỉ hiện tại:</label>
+                                        <p>@(Model.CaNhan.NoiOHienTai ?? "Không có")</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thông tin hộ khẩu -->
+                <div class="col-md-6">
+                    @if (Model.ThanhVienHoKhau != null)
+                    {
+                        <div class="card mb-4">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">Thông tin hộ khẩu</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Mã hộ khẩu:</label>
+                                            <p>@Model.HoKhau.MaSoHoKhau</p>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Địa chỉ:</label>
+                                            <p>
+                                                @Model.HoKhau.DiaChiCuThe,
+                                                @Model.HoKhau.PhuongXa,
+                                                @Model.HoKhau.QuanHuyen,
+                                                @Model.HoKhau.TinhThanh
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Loại hộ:</label>
+                                            <p>@Model.HoKhau.LoaiHoGiaDinh?.TenLoaiHo</p>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="font-weight-bold">Vai trò trong hộ:</label>
+                                            <p>@Model.ThanhVienHoKhau.VaiTro</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Thống kê nhanh -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">Thống kê hộ khẩu</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row text-center">
+                                    <div class="col-md-6 mb-3">
+                                        <div class="card bg-light">
+                                            <div class="card-body">
+                                                <h5 class="card-title">Tổng thành viên</h5>
+                                                <p class="card-text display-4">@Model.CacThanhVien.Count</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="card bg-light">
+                                            <div class="card-body">
+                                                <h5 class="card-title">Chủ hộ</h5>
+                                                <p class="card-text">
+                                                    @Model.CacThanhVien.FirstOrDefault(t => t.VaiTro == "Chủ hộ")?.CaNhan.HoTenThuongDung
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle"></i> Bạn chưa có thông tin hộ khẩu trong hệ thống
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="text-center">
+        <h1 class="display-4">Chào mừng đến với hệ thống</h1>
+        <p>Vui lòng <a asp-controller="Account" asp-action="Login">đăng nhập</a> để sử dụng hệ thống.</p>
+    </div>
+}
+
+<style>
+    .form-group {
+        margin-bottom: 1rem;
+    }
+
+        .form-group p {
+            padding: 0.375rem 0.75rem;
+            background-color: #f8f9fa;
+            border-radius: 0.25rem;
+            margin-bottom: 0;
+        }
+
+    .card-title {
+        font-size: 1rem;
+        font-weight: bold;
+    }
+
+    .display-4 {
+        font-size: 2rem;
+    }
+</style>

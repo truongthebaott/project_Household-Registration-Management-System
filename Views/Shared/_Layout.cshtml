@@ -1,0 +1,402 @@
+﻿@using System.Security.Claims
+@using Microsoft.EntityFrameworkCore
+@using WebDemo.Data
+@using WebDemo.Models
+@inject QuanLyHoKhauDbContext _context
+@{
+    var userIdClaim = User.FindFirstValue("MaCaNhan");
+    var userId = userIdClaim != null ? int.Parse(userIdClaim) : 0;
+
+    // Get user roles using join
+    var userRoles = await (from ur in _context.NguoiDungVaiTro
+                           join r in _context.VaiTro on ur.MaVaiTro equals r.MaVaiTro
+                           where ur.MaCaNhan == userId
+                           select r.TenVaiTro)
+                         .ToListAsync();
+
+    // Get user permissions using join
+    var userPermissions = await (from p in _context.PhanQuyen
+                                 join c in _context.ChucNang on p.MaChucNang equals c.MaChucNang
+                                 join ur in _context.NguoiDungVaiTro on p.MaVaiTro equals ur.MaVaiTro
+                                 where ur.MaCaNhan == userId && p.CoQuyen
+                                 select c)
+                               .ToListAsync();
+
+    bool HasPermission(string controller, string action)
+    {
+        // Admin có tất cả quyền
+        if (userRoles.Contains("Admin"))
+            return true;
+
+        return userPermissions.Any(p =>
+            p.TenController.Equals(controller, StringComparison.OrdinalIgnoreCase) &&
+            p.TenAction.Equals(action, StringComparison.OrdinalIgnoreCase));
+    }
+
+    bool HasAnyPermission(string controller, params string[] actions)
+    {
+        return actions.Any(action => HasPermission(controller, action));
+    }
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Hệ thống Quản lý Dân cư & Hộ khẩu</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/WebDemo.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/dataTables.bootstrap4.min.css">
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            background-color: #f8f9fa;
+            border-right: 1px solid #dee2e6;
+        }
+
+            .sidebar .nav-link {
+                color: #495057;
+                border-radius: 0;
+            }
+
+                .sidebar .nav-link.active {
+                    color: #0d6efd;
+                    background-color: #e7f1ff;
+                }
+
+                .sidebar .nav-link:hover {
+                    background-color: #e9ecef;
+                }
+
+            .sidebar .nav-item .dropdown-menu {
+                border: none;
+                margin: 0;
+                border-radius: 0;
+                background-color: #f1f3f5;
+            }
+
+            .sidebar .nav-item .dropdown-item {
+                padding-left: 2.5rem;
+            }
+
+        .main-content {
+            padding: 20px;
+        }
+
+        .navbar-brand {
+            padding: 0.5rem 1rem;
+        }
+
+        @@media (max-width: 768px) {
+            .sidebar {
+                min-height: auto;
+                border-right: none;
+                border-bottom: 1px solid #dee2e6;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <div class="sidebar flex-shrink-0 p-3" style="width: 280px;">
+            <a asp-controller="Home" asp-action="Index" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-decoration-none">
+                <i class="fas fa-home me-2 text-primary"></i>
+                <span class="fs-5 fw-bold">QL Dân cư & Hộ khẩu</span>
+            </a>
+            <hr>
+            <ul class="nav nav-pills flex-column mb-auto">
+                <!-- Loại hộ gia đình - Chỉ Admin -->
+                @if (HasPermission("HouseholdType", "Index") || HasPermission("HouseholdType", "Create"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link collapsed" data-bs-toggle="collapse" href="#householdTypeCollapse" role="button" aria-expanded="false">
+                            <i class="fas fa-house-user me-2"></i> Loại hộ gia đình
+                        </a>
+                        <div class="collapse" id="householdTypeCollapse">
+                            <ul class="nav flex-column ps-3">
+                                @if (HasPermission("HouseholdType", "Index"))
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link" asp-controller="HouseholdType" asp-action="Index">
+                                            <i class="fas fa-list me-2"></i> Danh sách loại hộ
+                                        </a>
+                                    </li>
+                                }
+                                @if (HasPermission("HouseholdType", "Create"))
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link" asp-controller="HouseholdType" asp-action="Create">
+                                            <i class="fas fa-plus-circle me-2"></i> Thêm loại hộ mới
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </li>
+                }
+
+                <!-- Quản lý sổ hộ khẩu - Admin và Staff -->
+                @if (HasAnyPermission("Household", "Index", "Create", "Edit", "Delete", "Details"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link collapsed" data-bs-toggle="collapse" href="#householdBookCollapse" role="button" aria-expanded="false">
+                            <i class="fas fa-book me-2"></i> Sổ hộ khẩu
+                        </a>
+                        <div class="collapse" id="householdBookCollapse">
+                            <ul class="nav flex-column ps-3">
+                                @if (HasPermission("Household", "Index"))
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link" asp-controller="Household" asp-action="Index">
+                                            <i class="fas fa-list me-2"></i> Danh sách hộ khẩu
+                                        </a>
+                                    </li>
+                                }
+                                @if (HasPermission("Household", "Create"))
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link" asp-controller="Household" asp-action="Create">
+                                            <i class="fas fa-plus-circle me-2"></i> Đăng ký hộ khẩu mới
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </li>
+                }
+
+                <!-- Quản lý dân cư - Admin và Staff -->
+                @if (HasAnyPermission("Resident", "Index", "Create", "Edit", "Delete", "Details"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link collapsed" data-bs-toggle="collapse" href="#residentCollapse" role="button" aria-expanded="false">
+                            <i class="fas fa-users me-2"></i> Dân cư
+                        </a>
+                        <div class="collapse" id="residentCollapse">
+                            <ul class="nav flex-column ps-3">
+                                @if (HasPermission("Resident", "Index"))
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link" asp-controller="Resident" asp-action="Index">
+                                            <i class="fas fa-list me-2"></i> Danh sách dân cư
+                                        </a>
+                                    </li>
+                                }
+                                @if (HasPermission("Resident", "Create"))
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link" asp-controller="Resident" asp-action="Create">
+                                            <i class="fas fa-plus-circle me-2"></i> Thêm nhân khẩu mới
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </li>
+                }
+
+                <!-- Quản lý bảo hiểm - Admin và Staff -->
+                @if (HasAnyPermission("Insurance", "Index", "Create", "Edit", "Delete"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link collapsed" data-bs-toggle="collapse" href="#insuranceCollapse" role="button" aria-expanded="false">
+                            <i class="fa-solid fa-heart me-2"></i> Thẻ bảo hiểm
+                        </a>
+                        <div class="collapse" id="insuranceCollapse">
+                            <ul class="nav flex-column ps-3">
+                                @if (HasPermission("Insurance", "Index"))
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link" asp-controller="Insurance" asp-action="Index">
+                                            <i class="fas fa-list me-2"></i> Danh sách bảo hiểm
+                                        </a>
+                                    </li>
+                                }
+                                @if (HasPermission("Insurance", "Create"))
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link" asp-controller="Insurance" asp-action="Create">
+                                            <i class="fas fa-plus-circle me-2"></i> Thêm thẻ bảo hiểm
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </li>
+                }
+
+                <!-- Tìm kiếm chung - Admin và Staff -->
+                @if (HasPermission("SearchGLB", "Index"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="SearchGLB" asp-action="Index">
+                            <i class="fas fa-search me-2"></i> Tìm kiếm chung
+                        </a>
+                    </li>
+                }
+
+                <!-- Vai trò và phân quyền - Chỉ Admin -->
+                @if (userRoles.Contains("Admin"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link collapsed" data-bs-toggle="collapse" href="#roleCollapse" role="button" aria-expanded="false">
+                            <i class="fas fa-user-shield me-2"></i> Vai trò
+                        </a>
+                        <div class="collapse" id="roleCollapse">
+                            <ul class="nav flex-column ps-3">
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Role" asp-action="Index">
+                                        <i class="fas fa-list me-2"></i> Danh sách vai trò
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Role" asp-action="Create">
+                                        <i class="fas fa-plus-circle me-2"></i> Thêm vai trò mới
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="UserRole" asp-action="Index">
+                                        <i class="fas fa-user-tag me-2"></i> Phân quyền người dùng
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Permission" asp-action="Index">
+                                        <i class="fas fa-key me-2"></i> Phân quyền chức năng
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                }
+            </ul>
+            <hr>
+            @if (User.Identity.IsAuthenticated)
+            {
+                <div class="dropdown">
+                    <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" id="dropdownUser" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-user-circle me-2"></i>
+                        <strong>@User.Identity.Name</strong>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark text-small shadow" aria-labelledby="dropdownUser">
+                        <li>
+                            <a class="dropdown-item" asp-controller="Home" asp-action="Index">
+                                <i class="fas fa-home me-1"></i> Trang chủ
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" asp-controller="Account" asp-action="ChangePassword">
+                                <i class="fas fa-key me-1"></i> Đổi mật khẩu
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form asp-controller="Account" asp-action="Logout" method="post" id="logoutForm">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="dropdown-item">
+                                    <i class="fas fa-sign-out-alt me-1"></i> Đăng xuất
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            }
+            else
+            {
+                <a class="btn btn-outline-primary" asp-controller="Account" asp-action="Login">
+                    <i class="fas fa-sign-in-alt me-1"></i> Đăng nhập
+                </a>
+            }
+        </div>
+
+        <!-- Main content -->
+        <div class="flex-grow-1">
+            <nav class="navbar navbar-expand navbar-light bg-light border-bottom">
+                <div class="container-fluid">
+                    <button class="btn btn-sm btn-outline-secondary d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarCollapse" aria-controls="sidebarCollapse" aria-expanded="false" aria-label="Toggle sidebar">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav me-auto">
+                            <li class="nav-item">
+                                <span class="nav-link text-dark">@ViewData["Title"]</span>
+                            </li>
+                        </ul>
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <div class="d-flex align-items-center">
+                                <span class="me-3">Xin chào, @User.Identity.Name</span>
+                                @if (userRoles.Any())
+                                {
+                                    <span class="badge bg-primary me-2">@string.Join(", ", userRoles)</span>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            </nav>
+
+            <main class="main-content">
+                <!-- Hiển thị thông báo từ TempData -->
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        @TempData["SuccessMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        @TempData["ErrorMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; @DateTime.Now.Year - Hệ thống Quản lý Dân cư & Hộ khẩu
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.21/js/dataTables.bootstrap4.min.js"></script>
+    <script>
+        // Active menu item
+        $(document).ready(function() {
+            var currentUrl = window.location.pathname;
+
+            $('.sidebar .nav-link').each(function() {
+                var linkUrl = $(this).attr('href');
+                if (currentUrl === linkUrl) {
+                    $(this).addClass('active');
+                    // Expand parent collapse
+                    $(this).closest('.collapse').addClass('show');
+                    $(this).closest('.collapse').prev('.nav-link').removeClass('collapsed');
+                }
+            });
+
+            // Toggle sidebar on mobile
+            $('#sidebarCollapse').on('click', function() {
+                $('.sidebar').toggleClass('active');
+            });
+
+            // Tự động đóng thông báo sau 5 giây
+            setTimeout(function() {
+                $('.alert').alert('close');
+            }, 5000);
+        });
+    </script>
+    @RenderSection("Styles", required: false)
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
